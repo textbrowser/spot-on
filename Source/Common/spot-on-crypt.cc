@@ -4505,9 +4505,12 @@ void spoton_crypt::generateSslKeys(const int keySize,
       file.remove();
       s_openSSLIdentifier.fetchAndAddOrdered(1);
 
-      if(certificate.isEmpty() ||
-	 privateKey.isEmpty() ||
-	 process.exitCode() != 0)
+      if(certificate.isEmpty() == false &&
+	 privateKey.isEmpty() == false &&
+	 process.exitCode() == 0 &&
+	 process.exitStatus() == QProcess::NormalExit)
+	return;
+      else
 	{
 	  certificate.clear();
 	  privateKey.clear();
@@ -4523,8 +4526,6 @@ void spoton_crypt::generateSslKeys(const int keySize,
 
 	  goto raw_openssl_label;
 	}
-      else
-	return;
     }
 
  raw_openssl_label:

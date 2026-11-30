@@ -3620,9 +3620,8 @@ void spoton_rosetta::slotNewGPGKeys(void)
 		(process.readAllStandardOutput().trimmed());
 	      QApplication::restoreOverrideCursor();
 
-	      if(process.exitCode() != 0)
-		goto repeat_label;
-	      else
+	      if(process.exitCode() == 0 &&
+		 process.exitStatus() == QProcess::NormalExit)
 		{
 #ifdef SPOTON_GPGME_ENABLED
 		  if(m_gpgNewKeysUi.import_in_spoton->isChecked())
@@ -3661,7 +3660,8 @@ void spoton_rosetta::slotNewGPGKeys(void)
 			  m_gpgNewKeysUi.gpg_results->verticalScrollBar()->
 			    setValue(0);
 
-			  if(process.exitCode() == 0)
+			  if(process.exitCode() == 0 &&
+			     process.exitStatus() == QProcess::NormalExit)
 			    {
 			      createGPGImportObject();
 
@@ -3681,9 +3681,10 @@ void spoton_rosetta::slotNewGPGKeys(void)
 			}
 		    }
 #endif
-
 		  goto repeat_label;
 		}
+	      else
+		goto repeat_label;
 	    }
 	  else
 	    {
