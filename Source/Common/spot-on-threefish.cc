@@ -362,7 +362,7 @@ static void threefish_encrypt_implementation(char *E,
       return;
     }
 
-  if(block_size != 1024)
+  if(block_size != 256)
     {
       if(ok)
 	*ok = false;
