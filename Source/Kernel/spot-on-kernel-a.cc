@@ -6288,6 +6288,8 @@ void spoton_kernel::slotUpdateSettings(void)
   if((fileInfo.isReadable()) || (url.isEmpty() == false && url.isValid()))
     {
       auto const address(url.host());
+      auto const ignoreSSLErrors = setting
+	("FORTUNA_URL_IGNORE_SSL_ERRORS", false).toBool();
       auto const interval = setting("FORTUNA_QUERY_INTERVAL_MSECS", 0).toInt();
       auto const port = static_cast<quint16> (url.port());
       auto const tls = (url.scheme() == "https");
@@ -6295,7 +6297,8 @@ void spoton_kernel::slotUpdateSettings(void)
       if(fileInfo.isReadable() == false && interval <= 0)
 	spoton_crypt::destroyFortuna();
       else
-	spoton_crypt::prepareFortuna(fileInfo, address, tls, interval, port);
+	spoton_crypt::prepareFortuna
+	  (fileInfo, address, ignoreSSLErrors, tls, interval, port);
     }
   else
     spoton_crypt::destroyFortuna();

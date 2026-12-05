@@ -730,6 +730,8 @@ void spoton::prepareOtherOptions(void)
   if((fileInfo.isReadable()) || (url.isEmpty() == false && url.isValid()))
     {
       auto const address(url.host());
+      auto const ignoreSSLErrors = m_settings.value
+	("FORTUNA_URL_IGNORE_SSL_ERRORS", false).toBool();
       auto const interval = m_settings.value
 	("FORTUNA_QUERY_INTERVAL_MSECS", 0).toInt();
       auto const port = static_cast<quint16> (url.port());
@@ -738,7 +740,8 @@ void spoton::prepareOtherOptions(void)
       if(fileInfo.isReadable() == false && interval <= 0)
 	spoton_crypt::destroyFortuna();
       else
-	spoton_crypt::prepareFortuna(fileInfo, address, tls, interval, port);
+	spoton_crypt::prepareFortuna
+	  (fileInfo, address, ignoreSSLErrors, tls, interval, port);
     }
   else
     spoton_crypt::destroyFortuna();

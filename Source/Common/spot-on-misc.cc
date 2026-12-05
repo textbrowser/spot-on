@@ -1011,6 +1011,7 @@ QMap<QString, QVariant> spoton_misc::defaultOtherOptions(void)
   map["FORTUNA_FILE"] = "none";
   map["FORTUNA_QUERY_INTERVAL_MSECS"] = "0";
   map["FORTUNA_URL"] = "http://127.0.0.1:5000";
+  map["FORTUNA_URL_IGNORE_SSL_ERRORS"] = false;
   map["GCRY_SEXP_BUILD_HASH_ALGORITHM_STRING"] = "sha512";
   map["MAXIMUM_KERNEL_WEB_SERVER_SOCKET_READ_BUFFER_SIZE"] = QString::number
     (spoton_common::MAXIMUM_KERNEL_WEB_SERVER_SOCKET_READ_BUFFER_SIZE);

@@ -2096,9 +2096,11 @@ QByteArray spoton_crypt::randomBytes
 
     if(s_fortuna)
       {
-	random = s_fortuna->random_data(static_cast<int> (size));
+	auto error = false;
 
-	if(random.size() == static_cast<int> (size))
+	random = s_fortuna->random_data(error, static_cast<int> (size));
+
+	if(error == false && random.size() == static_cast<int> (size))
 	  return random;
 	else
 	  random.clear();

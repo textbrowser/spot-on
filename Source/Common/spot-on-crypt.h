@@ -52,6 +52,7 @@ extern "C"
 #include <QFileInfo>
 #include <QHostAddress>
 #include <QMutex>
+#include <QPointer>
 #include <QReadWriteLock>
 #include <QSslCipher>
 #include <QSslConfiguration>
@@ -210,6 +211,7 @@ class spoton_crypt
   static void prepareFortuna
     (const QFileInfo &fileInfo,
      const QString &ipAddress,
+     const bool ignore_ssl_errors,
      const bool tls,
      const int interval,
      const quint16 port)
@@ -217,11 +219,14 @@ class spoton_crypt
     QWriteLocker locker(&s_fortunaMutex);
 
     if(!s_fortuna)
-      s_fortuna = new fortunate_q(nullptr);
+      s_fortuna = new fortunate_q
+	(nullptr,
+	 QByteArray(32, '0'),
+	 fortunate_q::cryptographic_hash_algorithm::Sha3_256);
 
-    s_fortuna->set_file_peer(fileInfo.absoluteFilePath());
+    s_fortuna->set_file_peer(fileInfo.absoluteFilePath(), 10);
     s_fortuna->set_send_byte(0, interval);
-    s_fortuna->set_tcp_peer(ipAddress, tls, port);
+    s_fortuna->set_tcp_peer(ipAddress, ignore_ssl_errors, tls, port);
   }
 
   static void purgeDatabases(void);

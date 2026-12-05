@@ -181,14 +181,6 @@ static void threefish_decrypt(char *D,
 			      const size_t block_size,
 			      bool *ok)
 {
-  if(Q_UNLIKELY(!C || !D || !K || !T || C_size == 0 || block_size == 0))
-    {
-      if(ok)
-	*ok = false;
-
-      return;
-    }
-
   threefish_decrypt_implementation(D, K, T, C, C_size, block_size, ok);
 }
 
@@ -200,7 +192,7 @@ static void threefish_decrypt_implementation(char *D,
 					     const size_t block_size,
 					     bool *ok)
 {
-  if(Q_UNLIKELY(!C || !D || !K || !T || C_size == 0 || block_size == 0))
+  if(Q_UNLIKELY(!C || !D || !K || !T ||	C_size != block_size / 8))
     {
       if(ok)
 	*ok = false;
@@ -351,14 +343,6 @@ static void threefish_encrypt(char *E,
 			      const size_t block_size,
 			      bool *ok)
 {
-  if(Q_UNLIKELY(!E || !K || !P || !T || P_size == 0 || block_size == 0))
-    {
-      if(ok)
-	*ok = false;
-
-      return;
-    }
-
   threefish_encrypt_implementation(E, K, T, P, P_size, block_size, ok);
 }
 
@@ -370,7 +354,15 @@ static void threefish_encrypt_implementation(char *E,
 					     const size_t block_size,
 					     bool *ok)
 {
-  if(Q_UNLIKELY(!E || !K || !P || !T || P_size == 0 || block_size == 0))
+  if(Q_UNLIKELY(!E || !K || !P || !T ||	P_size != block_size / 8))
+    {
+      if(ok)
+	*ok = false;
+
+      return;
+    }
+
+  if(block_size != 1024)
     {
       if(ok)
 	*ok = false;
