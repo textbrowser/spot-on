@@ -703,7 +703,7 @@ QByteArray spoton_threefish::encrypted(const QByteArray &bytes, bool *ok) const
   QByteArray originalLength;
   QDataStream out(&originalLength, QIODevice::WriteOnly);
 
-  out << bytes.length();
+  out << static_cast<int> (bytes.length());
 
   if(out.status() != QDataStream::Ok)
     {

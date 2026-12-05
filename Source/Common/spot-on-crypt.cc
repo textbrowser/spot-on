@@ -917,7 +917,7 @@ QByteArray spoton_crypt::encrypted(const QByteArray &data, bool *ok)
 	  QByteArray originalLength;
 	  QDataStream out(&originalLength, QIODevice::WriteOnly);
 
-	  out << data.length();
+	  out << static_cast<int> (data.length());
 
 	  if(out.status() != QDataStream::Ok)
 	    {

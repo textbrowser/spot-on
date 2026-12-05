@@ -16,6 +16,11 @@
 	<li>OpenSSL 3.5.9 LTS; Windows.</li>
 	<li>QProcess::exitCode() requires a QProcess::NormalExit from
 	  QProcess::exitStatus().</li>
+	<li>Qt 6 QByteArray::length() correction. This method returns
+	  a 64-bit value. In previous versions of Qt, length() returns
+	  a 32-bit value. As a result, the embedded plaintxt lengths in
+	  ciphertexts must be first transformed into 32-bit values as we
+	  do not perform encryption on lengthy plaintext.</li>
 	<li>Qt style completer.</li>
 	<li>Yet another LTS release: Kubuntu 26.04 AMD64, MacOS 15 Universal,
 	  PiOS 13 ARM64, Windows 11 AMD64.</li>
