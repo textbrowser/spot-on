@@ -82,9 +82,9 @@ fi
 
 if [ "$(uname -m)" = "arm64" ]
 then
-    mv Spot-On.d.dmg Spot-On-2026.09.25_ARM64.d.dmg
+    mv Spot-On.d.dmg Spot-On-2026.12.25_ARM64.d.dmg
 else
-    mv Spot-On.d.dmg Spot-On-2026.09.25_X86-64.d.dmg
+    mv Spot-On.d.dmg Spot-On-2026.12.25_X86-64.d.dmg
 fi
 
 make distclean 1>/dev/null 2>/dev/null

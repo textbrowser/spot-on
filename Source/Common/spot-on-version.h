@@ -27,5 +27,5 @@
 
 #ifndef _spoton_version_h_
 #define _spoton_version_h_
-#define SPOTON_VERSION_STRING "2026.09.25"
+#define SPOTON_VERSION_STRING "2026.12.25"
 #endif
